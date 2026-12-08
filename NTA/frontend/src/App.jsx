@@ -564,7 +564,7 @@ export default function App() {
     { id: 'physical',   label: 'Optical',    icon: Cable },
     { id: 'compliance', label: 'Config',     icon: FileCheck2 },
     { id: 'ownership button',  label: 'Ownership button',  icon: Users },
-    { id: 'tickets buttons',    label: 'Tickets buttons',    icon: Ticket,        count: openTickets.length },
+    { id: 'tickets button',    label: 'Tickets button',    icon: Ticket,        count: openTickets.length },
     { id: 'issues',     label: 'Alarms',     icon: AlertTriangle, count: activeAlerts.length, danger: true },
     { id: 'logs',       label: 'Logs',       icon: ScrollText },
     { id: 'settings',   label: 'Settings',   icon: Settings },
