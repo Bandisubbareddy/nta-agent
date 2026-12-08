@@ -563,7 +563,7 @@ export default function App() {
     { id: 'topology',   label: 'Topology',   icon: Waypoints },
     { id: 'physical',   label: 'Optical',    icon: Cable },
     { id: 'compliance', label: 'Config',     icon: FileCheck2 },
-    { id: 'ownership',  label: 'Ownership',  icon: Users },
+    { id: 'ownership button',  label: 'Ownership button',  icon: Users },
     { id: 'tickets',    label: 'Tickets',    icon: Ticket,        count: openTickets.length },
     { id: 'issues',     label: 'Alarms',     icon: AlertTriangle, count: activeAlerts.length, danger: true },
     { id: 'logs',       label: 'Logs',       icon: ScrollText },
