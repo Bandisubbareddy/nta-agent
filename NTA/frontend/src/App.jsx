@@ -560,7 +560,7 @@ export default function App() {
     { id: 'overview',   label: 'Overview',   icon: LayoutDashboard },
     { id: 'devices',    label: 'Devices',    icon: HardDrive, count: state.devices.length },
     { id: 'inventory',  label: 'Inventory',  icon: Server },
-    { id: 'topology builder',   label: 'Topology builder',   icon: Waypoints },
+    { id: 'topology',   label: 'Topology',   icon: Waypoints },
     { id: 'physical',   label: 'Optical',    icon: Cable },
     { id: 'compliance', label: 'Config',     icon: FileCheck2 },
     { id: 'ownership button',  label: 'Ownership button',  icon: Users },
