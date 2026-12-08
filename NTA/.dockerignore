@@ -1,0 +1,11 @@
+**/node_modules
+**/__pycache__
+frontend/build
+backend/.env
+backend/devices.yaml
+backend/instance
+backend/baselines
+backend/backups
+backend/logs
+*.zip
+.git

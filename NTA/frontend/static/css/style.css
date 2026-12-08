@@ -1,0 +1,21 @@
+body {
+  background-color: #f4f6f9;
+}
+
+.card {
+  border: none;
+  border-radius: 0.6rem;
+}
+
+.navbar-brand i {
+  margin-right: 0.3rem;
+}
+
+#grafana-container iframe {
+  width: 100%;
+  height: 420px;
+  border: none;
+}
+
+.badge-severity-critical { background-color: #dc3545; }
+.badge-severity-warning  { background-color: #ffc107; color:#333; }

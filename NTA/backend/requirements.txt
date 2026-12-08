@@ -1,0 +1,34 @@
+flask==3.0.3
+flask-cors==4.0.1
+flask-sqlalchemy==3.1.1
+python-dotenv==1.0.1
+pyyaml==6.0.1
+
+# Monitoring
+# pysnmp 7.x — required by services/snmp.py and services/trap_listener.py
+# (the live v2 pipeline app.py wires up). NOTE: the older, no-longer-wired
+# services/snmp_trap_listener.py + services/gnmi_telemetry.py (v1) target
+# pysnmp 6.2.5's camelCase API and are NOT compatible with this pin — they
+# aren't imported by app.py, so this only matters if you revive them.
+pysnmp==7.1.29
+pygnmi==0.8.13
+
+# Troubleshooting
+netmiko>=4.4.0
+paramiko==3.4.0
+cryptography>=42.0   # device-password vault (store.encrypt_secret)
+itsdangerous>=2.1   # signed login tokens (auth.py; installed with Flask)
+
+# Database drivers
+psycopg2-binary==2.9.9   # PostgreSQL (SQLite needs no driver, it's stdlib)
+
+# Graphs / telemetry storage
+influxdb-client==1.44.0
+
+# Alerting
+requests==2.32.3
+
+# v2 pipeline (store.py-based): scheduler for poller/health/topology jobs,
+# LLM client for the AI diagnostics/auto-remediation agent (services/diagnostics.py)
+apscheduler==3.10.4
+openai==1.51.0

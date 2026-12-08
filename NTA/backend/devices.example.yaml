@@ -1,0 +1,17 @@
+# Copy to devices.yaml (or just add devices in the dashboard — the app writes this file and
+# encrypts the passwords). Never commit the real devices.yaml.
+devices:
+- name: core-rtr-1
+  ip: 192.0.2.10
+  device_type: cisco_xr          # cisco_ios | cisco_xr | cisco_nxos | juniper | arista_eos | nokia_srl
+  port: 22
+  username: monitor
+  password: change-me
+  snmp_community: change-me
+  snmp_port: 161
+  # expect_default_route: true   # alert even if a default route was never seen
+  # simulated: true             # lab / virtual device: drops optical, reachability and session alerts for it
+
+# Virtual / lab platform (cEOS, vMX, XRv, SR Linux ...) without real transceivers? Add to the device:
+#   no_optics: true     # optical (DOM) monitoring skipped, no optical alarms
+#   simulated: true     # also drops the extra lab-only alert types (see services/alert_policy.py)

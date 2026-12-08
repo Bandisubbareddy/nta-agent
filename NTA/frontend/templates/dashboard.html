@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — NTA{% endblock %}
+{% block content %}
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-bg-danger shadow-sm">
+      <div class="card-body">
+        <div class="fs-2 fw-bold" id="stat-open">–</div>
+        <div>Open Tickets</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-warning shadow-sm">
+      <div class="card-body">
+        <div class="fs-2 fw-bold" id="stat-investigating">–</div>
+        <div>Investigating</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success shadow-sm">
+      <div class="card-body">
+        <div class="fs-2 fw-bold" id="stat-resolved">–</div>
+        <div>Resolved</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-secondary shadow-sm">
+      <div class="card-body">
+        <div class="fs-2 fw-bold" id="stat-total">–</div>
+        <div>Total Tickets</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">
+        <i class="bi bi-broadcast"></i> Recent Alerts (SNMP + gNMI)
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr><th>Time</th><th>Device</th><th>Interface</th><th>Type</th><th>Source</th></tr>
+          </thead>
+          <tbody id="alerts-table"><tr><td colspan="5" class="text-center text-muted py-3">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold"><i class="bi bi-graph-up"></i> Grafana — Live Metrics (InfluxDB)</div>
+      <div class="card-body p-0" id="grafana-container">
+        <div class="text-muted text-center py-5" id="grafana-placeholder">
+          Set <code>GRAFANA_DASHBOARD_URL</code> in .env to embed a live Grafana panel here.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

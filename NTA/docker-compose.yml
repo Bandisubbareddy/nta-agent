@@ -1,0 +1,44 @@
+# Quick start:   cp backend/.env.example backend/.env   (edit it)   then   docker compose up -d --build
+# HTTPS:         docker compose --profile tls up -d --build     (set DOMAIN, TRUST_PROXY=1, FORCE_HTTPS=1 in backend/.env)
+services:
+  nta:
+    build: .
+    image: nta:latest
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      FLASK_PORT: "5000"
+    ports:
+      - "${NTA_BIND:-0.0.0.0}:5000:5000"        # set NTA_BIND=127.0.0.1 when a reverse proxy / the tls profile fronts it
+      - "1162:1162/udp"                          # SNMP traps
+      - "5514:5514/udp"                          # syslog
+    volumes:
+      - nta-data:/data                           # devices.yaml, baselines, backups, logs, secret key
+      - nta-instance:/app/backend/instance       # database + ownership / rotation / OTDR state
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  caddy:                                         # optional automatic HTTPS (Let's Encrypt)
+    profiles: ["tls"]
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - nta
+
+volumes:
+  nta-data:
+  nta-instance:
+  caddy-data:

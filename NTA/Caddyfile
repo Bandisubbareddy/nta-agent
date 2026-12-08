@@ -1,0 +1,6 @@
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy nta:5000 {
+		flush_interval -1          # keep the live (SSE) stream unbuffered
+	}
+}

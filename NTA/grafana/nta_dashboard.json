@@ -1,0 +1,35 @@
+{
+  "title": "NTA — Network Overview",
+  "uid": "nta-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Interface Operational Status",
+      "type": "state-timeline",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 0 },
+      "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+      "targets": [
+        {
+          "query": "from(bucket: \"network_metrics\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"interface_status\" and r._field == \"up\")",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Down Events (last 1h)",
+      "type": "timeseries",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 10 },
+      "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+      "targets": [
+        {
+          "query": "from(bucket: \"network_metrics\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"interface_status\" and r._field == \"up\") |> filter(fn: (r) => r._value == 0)",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
