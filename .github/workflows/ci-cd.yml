@@ -52,3 +52,20 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+
+  deploy:
+    needs: build-and-push
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy runtime config
+        shell: powershell
+        run: Copy-Item C:\nta-config\.env NTA\backend\.env -Force
+      - name: Deploy
+        shell: powershell
+        working-directory: NTA
+        run: |
+          docker compose up -d --build
+          docker image prune -f
