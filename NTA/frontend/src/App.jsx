@@ -602,7 +602,7 @@ export default function App() {
           <div className="brand">
             <div className="brand-mark"><Network size={18} strokeWidth={2.2} /></div>
             <div>
-              <div className="brand-name">NetFault<span>Monitor</span></div>
+              <div className="brand-name">NetFault<span>Monitor agent</span></div>
               <div className="brand-sub">Network Fault Monitoring</div>
             </div>
           </div>
